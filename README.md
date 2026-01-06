@@ -1,50 +1,159 @@
-# Test Automation Framework Activity - Technical Prerequisites and Submission Guidelines 
 
-Thank you for your interest in the Senior Software Developer in Test position here at HMCTS.  As part of our interview process. We appreciate your time and effort in completing this activity, which will help us assess your technical skills in test automation. 
 
-In this technical challenge, we would like you to showcase the following: 
+# HMCTS Test Automation Framework – Login (BDD)
 
-Proficiency in Programming 
-Familiarity with Test Automation Frameworks 
-Web Application Testing Proficiency 
-Version Control Skills 
-Development Environment Setup 
-Please keep these requirements in mind as you proceed with the activity. We value your skills and expertise in these areas and look forward to seeing your implementation. 
+## Overview
 
-**Documentation and Submission Guidelines:**
- 
-The deadline for submitting the completed activity will be confirmed by our recruitment department.  
-Package your code and any supporting files in a ZIP file or share a repository link if applicable. 
-Provide clear instructions on how to submit your code, including any specific steps or guidelines. 
-If you have any questions or need further clarification on the technical prerequisites or submission guidelines, please feel free to reach out to us. 
+This repository contains a UI test automation framework developed as part of the **HMCTS Senior Developer in Test technical challenge**.
 
-**Interview Preparation:** 
-Be prepared to present your code, explain your design choices, and discuss any challenges you encountered during the interview. 
-Think about potential improvements you would make given additional time to work on the activity. 
-We look forward to receiving your completed Test Automation Framework Activity and discussing your approach during the interview. Best of luck! 
- 
-**Activity: Implement Test Automation Framework Objective:**
+The framework demonstrates a clean, maintainable, and scalable approach to automating web application login functionality using **Python**, **pytest-bdd**, and **Playwright**.
 
-Implement a test automation framework for a simple web application of your choice that tests the login functionality. 
+---
 
-Instructions: 
+## Application Under Test
 
-Use any programming language (Java, Python, C#, or JavaScript) and test automation framework of your choice such as Selenium WebDriver, Playwright, Cypress, TestNG, JUnit, NUnit, PyTest, or Jasmine. 
-Create a new test project/repository. 
-Set up the necessary dependencies and configurations for the test framework. 
-Write test cases to automate the login functionality of a web application.  
-The test cases should cover both positive and negative scenarios. 
-Include test data setup and teardown steps as necessary. 
-Utilise appropriate design patterns and best practices for test automation. 
-Implement logging and reporting mechanisms to track test execution and results. 
-Handle any necessary waits, assertions, and exception handling in your tests. 
-Use version control to manage your code changes. 
-Deliverables: 
+- **URL:** https://bstackdemo.com
 
-The source code of the test automation framework. 
-A README file with instructions on how to set up and run the tests. 
-A brief explanation of your design choices and any additional improvements you would make if given more time. 
- 
-During the interview, you will need to showcase your proficiency with this framework, and your coding abilities will be evaluated through a brief live coding exercise. 
+---
 
-The use of AI coding assistants is permitted. However, please ensure the submission represents your own understanding, as you will be required to explain, justify and extend your code during the interview.
+## Objectives
+
+- Automate critical login user journeys
+- Cover positive and negative authentication scenarios
+- Demonstrate good automation design and engineering practices
+- Provide a framework that is easy to understand and extend
+
+---
+
+## Test Coverage
+
+### Login Scenarios
+- Successful login with valid credentials
+- Login failure with invalid credentials
+- Authentication error validation
+
+---
+
+## Technology Stack
+
+| Category | Tool |
+|--------|------|
+| Language | Python |
+| Test Runner | pytest |
+| BDD | pytest-bdd |
+| Automation | Playwright |
+| Design Pattern | Page Object Model (POM) |
+| Reporting | pytest-html / Allure |
+| CI Readiness | GitHub Actions |
+| IDE | VS Code |
+
+---
+
+## Project Structure
+
+hmcts-test-automation-challenge/
+
+├── config/ # Environment and configuration files
+
+├── features/ # Gherkin feature files
+
+├── pages/ # Page Object Model classes
+
+├── steps/ # BDD step definitions
+
+├── tests/ # Test entry points
+
+├── utils/ # Shared utilities (browser setup, logging)
+
+├── reports/ # Test execution reports
+
+├── pytest.ini
+
+├── requirements.txt
+
+└── README.md
+
+
+---
+
+## Design Approach
+
+- **BDD (pytest-bdd)** is used to describe user journeys in a readable format
+- **Page Object Model** separates UI interactions from test behaviour
+- Step definitions are kept thin and delegate logic to Page Objects
+- Playwright’s built-in waiting mechanisms are used to reduce flakiness
+- Shared technical concerns are isolated in utility modules
+
+---
+
+## Prerequisites
+
+- Python 3.9+
+- pip
+- Git
+
+---
+
+## Setup
+
+### 1. Clone the repository
+```bash
+git clone <repository-url>
+cd hmcts-test-automation-challenge
+```
+### 2. Create and activate a virtual environment
+```bash
+python -m venv .venv
+source .venv/bin/activate   # macOS / Linux
+.venv\Scripts\activate    # Windows
+```
+
+### 3. Install dependencies
+```bash
+pip install -r requirements.txt
+playwright install
+```
+
+## Running the Tests
+- Run all tests:
+```bash
+pytest -v
+```
+
+## Run tests in headed mode:
+``` bash
+pytest --headed
+```
+
+## Reporting
+- HTML Report
+```bash
+pytest --html=reports/report.html --self-contained-html
+```
+
+- Allure Report 
+``` bash
+pytest --alluredir=reports/allure
+allure serve reports/allure
+```
+– Screenshots are captured on test failure to support debugging.
+
+## CI/CD Readiness
+
+– The framework is CI-ready and can be integrated with a CI pipeline (for example, GitHub Actions) to execute tests headlessly on each commit.
+
+## Future Enhancements
+
+- Parallel execution using pytest-xdist
+
+- API and UI hybrid testing
+
+- Dockerised execution
+
+- Visual regression testing
+
+- Enhanced logging and metrics
+
+## Notes
+
+- This repository focus is on quality, clarity, and maintainability rather than test volume
